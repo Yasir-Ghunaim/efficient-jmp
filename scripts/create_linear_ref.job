@@ -1,0 +1,21 @@
+#!/bin/bash --login
+#SBATCH -N 1
+#SBATCH --partition=batch
+#SBATCH -J linref
+#SBATCH -o output.%J.out
+#SBATCH -e output.%J.err
+#SBATCH --mail-type=END,FAIL
+#SBATCH --time=2:00:00
+#SBATCH --mem=96G
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=50
+
+# activate the conda environment
+module purge
+conda activate efficient_jmp
+
+# run the application:
+python -m jmp.datasets.scripts.oc20_preprocess.oc20_linear_ref linref \
+--src "<root_path>/datasets/oc20_s2ef/2M/train/" \
+--out_path "<root_path>/datasets/oc20_s2ef/2M/linref.npz" \
+--num_workers 50

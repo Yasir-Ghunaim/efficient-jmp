@@ -1,0 +1,22 @@
+#!/bin/bash --login
+#SBATCH -N 1
+#SBATCH --partition=batch
+#SBATCH -J metadata
+#SBATCH -o output.%J.out
+#SBATCH -e output.%J.err
+#SBATCH --mail-type=END,FAIL
+#SBATCH --time=5:00:00
+#SBATCH --mem=96G
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=10
+
+# activate the conda environment
+module purge
+conda activate efficient_jmp
+
+# run the application:
+python generate_metadata.py \
+--src "<root_path>/datasets/oc20_s2ef/20M/train/" \
+--dest "<root_path>/datasets/oc20_s2ef/20M/train_metadata.npz" \
+--type "pretrain" \
+--num-workers 8 
